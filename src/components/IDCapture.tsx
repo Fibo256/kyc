@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
 
-interface Props {
+export interface IDCaptureProps {
   onCaptured:   (file: File) => void;
   primaryColor: string;
 }
 
-export function IDCapture({ onCaptured, primaryColor }: Props) {
+export function IDCapture({ onCaptured, primaryColor }: IDCaptureProps) {
   const fileRef  = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);

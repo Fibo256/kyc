@@ -65,14 +65,12 @@ export interface FaceMatchResult {
 
 export class KYCClient {
   private baseUrl: string;
-  private connectTimeout: number;
   private receiveTimeout: number;
   private headers: Record<string, string>;
   private onError?: (error: KYCError) => void;
 
   constructor(config: KYCClientConfig) {
     this.baseUrl = config.baseUrl.replace(/\/$/, ''); // Remove trailing slash
-    this.connectTimeout = config.timeout ?? 30000;
     this.receiveTimeout = config.timeout ?? 120000;
     this.headers = config.headers ?? {};
     this.onError = config.onError;

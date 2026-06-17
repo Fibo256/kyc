@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
 
-interface Props {
+export interface SelfieCaptureProps {
   onCaptured:   (file: File) => void;
   primaryColor: string;
 }
 
-export function SelfieCapture({ onCaptured, primaryColor }: Props) {
+export function SelfieCapture({ onCaptured, primaryColor }: SelfieCaptureProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [drag, setDrag]       = useState(false);
   const [preview, setPreview] = useState<string | null>(null);

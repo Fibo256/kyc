@@ -1,13 +1,13 @@
 import React from 'react';
 
-interface Props {
+export interface StepIndicatorProps {
   currentStep: number;
   primaryColor: string;
 }
 
 const STEPS = ['ID Document', 'Selfie', 'Confirm', 'Result'];
 
-export function StepIndicator({ currentStep, primaryColor }: Props) {
+export function StepIndicator({ currentStep, primaryColor }: StepIndicatorProps) {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', padding: '8px 0' }}>
       {STEPS.map((label, i) => {

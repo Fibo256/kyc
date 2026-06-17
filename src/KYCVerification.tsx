@@ -17,7 +17,7 @@ export function KYCVerification({
 
   useEffect(() => {
     if (!result) return;
-    result.verified ? onSuccess(result) : onFailure(result);
+    result.verified ? onSuccess?.(result) : onFailure?.(result);
   }, [result]);
 
   return (

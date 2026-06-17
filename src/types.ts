@@ -10,6 +10,8 @@ export type {
 
 export { KYCClient } from './client';
 
+import type { KYCResult } from './client';
+
 /**
  * Configuration for KYC components
  */
@@ -17,8 +19,8 @@ export interface KYCConfig {
   apiBaseUrl: string;
   timeout?: number; // ms for network requests
   userId?: string; // Optional user ID for linking verifications
-  onSuccess?: (result: Record<string, any>) => void;
-  onFailure?: (error: Error) => void;
+  onSuccess?: (result: KYCResult) => void;
+  onFailure?: (result: KYCResult) => void;
   onError?: (error: Error) => void;
 
   // UI customization

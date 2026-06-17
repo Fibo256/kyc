@@ -1,8 +1,10 @@
 // Client
-export { KYCClient, type KYCClientConfig, type KYCError, type KYCReuploadRequiredException } from './client';
+export { KYCClient, KYCError, KYCReuploadRequiredException } from './client';
+export type { KYCClientConfig } from './client';
 
 // Hooks - All comprehensive KYC flows
 export {
+  useKYC,
   useKYCClient,
   useFullKYC,
   useSessionKYC,
@@ -29,7 +31,7 @@ export type {
 // Types
 export type { KYCResult, LivenessResult, FaceMatchResult, KYCConfig, KYCResultLegacy } from './types';
 
-// Components (if they exist)
+// Components
 export { KYCVerification } from './KYCVerification';
 export type { StepIndicatorProps } from './components/StepIndicator';
 export type { IDCaptureProps } from './components/IDCapture';

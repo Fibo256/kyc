@@ -1,6 +1,6 @@
 import type { KYCResult } from '../types';
 
-interface Props {
+export interface ResultDisplayProps {
   result:       KYCResult;
   onRetry:      () => void;
   primaryColor: string;
@@ -20,9 +20,21 @@ function Row({ label, value }: RowProps) {
   );
 }
 
-export function ResultDisplay({ result, onRetry, primaryColor }: Props) {
+function documentName(ocr?: Record<string, unknown>): string | undefined {
+  if (!ocr) return undefined;
+  const parts = [ocr.given_names, ocr.surname].filter(Boolean);
+  return parts.length ? parts.join(' ') : undefined;
+}
+
+export function ResultDisplay({ result, onRetry, primaryColor }: ResultDisplayProps) {
   const pass = result.verified;
-  const pct  = Math.round(result.faceMatchScore * 100);
+  const faceMatchScore = (result.face_match?.similarity as number | undefined) ?? 0;
+  const isLive = (result.liveness?.is_live as boolean | undefined) ?? false;
+  const documentNumber = result.ocr?.doc_number as string | undefined;
+  const dateOfBirth = result.ocr?.date_of_birth as string | undefined;
+  const expiryDate = result.ocr?.expiry_date as string | undefined;
+  const errorMessage = !pass ? result.message : undefined;
+  const pct = Math.round(faceMatchScore * 100);
 
   return (
     <div style={{ padding: '1.5rem 2rem' }}>
@@ -40,17 +52,17 @@ export function ResultDisplay({ result, onRetry, primaryColor }: Props) {
         }}>
           {pass ? 'Identity Verified' : 'Verification Failed'}
         </h2>
-        {result.rawError && (
-          <p style={{ color: '#b91c1c', fontSize: 12, marginTop: 6 }}>{result.rawError}</p>
+        {errorMessage && (
+          <p style={{ color: '#b91c1c', fontSize: 12, marginTop: 6 }}>{errorMessage}</p>
         )}
       </div>
 
       {/* Summary checks */}
       <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
         {[
-          { label: 'Document OCR',  ok: !!result.documentNumber },
-          { label: 'Liveness',      ok: result.isLive           },
-          { label: 'Face Match',    ok: result.faceMatchScore >= 0.4 },
+          { label: 'Document OCR',  ok: !!documentNumber },
+          { label: 'Liveness',      ok: isLive },
+          { label: 'Face Match',    ok: faceMatchScore >= 0.4 },
         ].map(c => (
           <div key={c.label} style={{
             flex: 1, textAlign: 'center', padding: '10px 6px', borderRadius: 8,
@@ -67,11 +79,11 @@ export function ResultDisplay({ result, onRetry, primaryColor }: Props) {
       {/* Document details */}
       {pass && (
         <div style={{ background: '#f9fafb', borderRadius: 8, padding: '0.5rem 1rem', marginBottom: 16 }}>
-          <Row label="Full Name"    value={result.documentName}   />
-          <Row label="Doc Number"   value={result.documentNumber} />
-          <Row label="Date of Birth" value={result.dateOfBirth}   />
-          <Row label="Expiry Date"  value={result.expiryDate}     />
-          <Row label="Face Match"   value={`${pct}%`}             />
+          <Row label="Full Name"     value={documentName(result.ocr)} />
+          <Row label="Doc Number"    value={documentNumber} />
+          <Row label="Date of Birth" value={dateOfBirth} />
+          <Row label="Expiry Date"   value={expiryDate} />
+          <Row label="Face Match"    value={`${pct}%`} />
         </div>
       )}
 
